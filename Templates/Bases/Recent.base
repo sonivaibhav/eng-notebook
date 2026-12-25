@@ -1,0 +1,23 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - '!file.inFolder("Templates")'
+    - 'file.path != "Home.md"'
+properties:
+  file.name:
+    displayName: Note
+  note.categories:
+    displayName: Type
+  file.mtime:
+    displayName: Updated
+views:
+  - type: table
+    name: Recently changed
+    limit: 15
+    order:
+      - file.name
+      - categories
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

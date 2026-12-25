@@ -1,0 +1,22 @@
+{
+  "folders": [
+    { "name": "eng-notebook", "path": "." },
+    { "name": "ai-workspace", "path": "../ai-workspace" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.DS_Store": true,
+      "**/.trash": true
+    },
+    "search.exclude": {
+      "**/.obsidian": true
+    },
+    "files.associations": {
+      "*.base": "yaml"
+    },
+    "[markdown]": {
+      "editor.wordWrap": "on",
+      "files.trimTrailingWhitespace": false
+    }
+  }
+}

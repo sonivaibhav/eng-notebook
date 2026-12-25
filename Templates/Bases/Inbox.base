@@ -1,0 +1,22 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - '!file.path.contains("/")'
+    - 'file.path != "Home.md"'
+    - 'file.path != "README.md"'
+    - 'file.path != "AGENTS.md"'
+    - 'file.path != "CLAUDE.md"'
+properties:
+  file.name:
+    displayName: Note
+  file.mtime:
+    displayName: Updated
+views:
+  - type: table
+    name: Unfiled
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

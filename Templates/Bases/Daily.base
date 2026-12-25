@@ -1,0 +1,26 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - '!file.inFolder("Templates")'
+    - '!file.inFolder("Daily")'
+    - or:
+        - file.hasLink(this.file)
+        - 'if(note.created, note.created.toString().slice(0, 10) == this.file.name.slice(0, 10), false)'
+        - 'if(note.date, note.date.toString().slice(0, 10) == this.file.name.slice(0, 10), false)'
+properties:
+  file.name:
+    displayName: Note
+  note.categories:
+    displayName: Type
+  file.mtime:
+    displayName: Updated
+views:
+  - type: table
+    name: From this day
+    order:
+      - file.name
+      - categories
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

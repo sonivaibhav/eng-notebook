@@ -1,0 +1,24 @@
+filters:
+  and:
+    - 'categories.contains(link("Docs"))'
+    - '!file.inFolder("Templates")'
+properties:
+  file.name:
+    displayName: Doc
+  note.tags:
+    displayName: Tags
+  note.source:
+    displayName: Source
+  file.mtime:
+    displayName: Updated
+views:
+  - type: table
+    name: Docs
+    order:
+      - file.name
+      - tags
+      - source
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC

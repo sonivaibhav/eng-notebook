@@ -1,0 +1,42 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - '!file.inFolder("Templates")'
+    - file.path != this.file.path
+properties:
+  file.name:
+    displayName: Note
+  note.categories:
+    displayName: Type
+  note.date:
+    displayName: Date
+  file.mtime:
+    displayName: Updated
+views:
+  - type: table
+    name: Linked notes
+    filters:
+      and:
+        - file.hasLink(this.file)
+    order:
+      - file.name
+      - categories
+      - date
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: Project notes
+    filters:
+      or:
+        - file.hasLink(this.file)
+        - file.inFolder(this.file.folder)
+    order:
+      - file.name
+      - categories
+      - date
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
